@@ -1,0 +1,455 @@
+/* Hero section
+   ENERGY 2 (balanced) / RHYTHM 2 / MOTION 2 (scroll-reveal entrance + hover states)
+   Reason (R-05, R-31): 2-column layout driven by content — copy left, evaluation schematic right.
+   Not a generic hero template. */
+
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-surface-lowest);
+  overflow: hidden;
+  padding-block: var(--space-2xl);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-3xl);
+  }
+}
+
+/* ── Background geometry (R-07: precision-grid identity, opacity 40%) ── */
+.bgGeometry {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.bgGlow {
+  position: absolute;
+  top: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, 100%);
+  height: 650px;
+  background: radial-gradient(ellipse at center top, var(--color-surface-low) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  color: rgba(195, 198, 215, 0.3);
+}
+
+/* ── Layout ── */
+.inner {
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-desktop);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .content {
+    grid-column: span 6;
+  }
+}
+
+/* ── Overline badge (from Stitch design — R-09 noted, kept per R-37 user direction) ── */
+/* Using darker primary (#004ac6) for WCAG AA on tinted background (R-25) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-low);
+  box-shadow: var(--shadow-sm);
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-container);
+  flex-shrink: 0;
+  animation: gcPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.badgeText {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+/* ── Heading (R-20: identity through tight tracking + display weight) ── */
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-display-mobile);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-on-surface);
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: var(--text-display);
+    line-height: var(--lh-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading {
+    font-size: 64px;
+    line-height: 70px;
+  }
+}
+
+/* ── Description ── */
+.description {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  line-height: var(--lh-body-lg);
+  color: var(--color-secondary-text);
+  max-width: 36rem;
+}
+
+/* ── CTA row ── */
+.ctaRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .ctaRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Primary CTA — cobalt blue, single focal action (R-01, R-26) */
+.ctaBtn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-title-sm);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition:
+    background-color var(--transition-base),
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow var(--transition-base);
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+.ctaBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ctaBtn:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ctaBtn:hover::after {
+  left: 140%;
+}
+
+.ctaBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Arrow — translates right on hover (R-08: directional, single instance, proportional) */
+.ctaArrow {
+  font-size: 18px;
+  transition: transform var(--transition-base);
+}
+
+.ctaBtn:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+/* NDA trust note */
+.trustNote {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-secondary-text);
+  white-space: nowrap;
+}
+
+/* ── Technical metadata bar ── */
+/* Reason (R-31): communicates data provenance (location, methodology, ground-truth type)
+   using Geist monospace — reinforces precision-instrument identity motif */
+.metaBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary-text);
+}
+
+.metaValue {
+  font-family: var(--font-mono);
+  font-size: var(--text-code-metric);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-on-surface);
+}
+
+.metaBlue {
+  color: var(--color-primary-container);
+}
+
+.metaSep {
+  color: var(--color-outline-variant);
+  font-family: var(--font-mono);
+  font-size: var(--text-code-metric);
+}
+
+/* ── Visual column ── */
+.visual {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .visual {
+    grid-column: span 6;
+  }
+}
+
+/* Visual card — white/80% + backdrop blur creates depth without heavy shadow (R-12) */
+.visualCard {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Coordinate schematic — abstract SVG, directly represents evaluation methodology (R-22) */
+.schematic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-secondary-container);
+}
+
+/* Floating panels */
+.panelsLayer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panelsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.panelsRowEnd {
+  align-items: flex-end;
+}
+
+.panelsMid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.5rem;
+}
+
+/* Individual floating info panel */
+.infoPanel {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  box-shadow: var(--shadow-md);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.infoPanel:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-blue);
+  box-shadow: var(--shadow-lg);
+}
+
+.panelDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.panelTitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  line-height: 1.4;
+}
+
+.panelSub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-secondary-text);
+  line-height: 1.4;
+}
+
+/* Axis labels */
+.axisTag {
+  background-color: var(--color-surface-low);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.axisLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-secondary-text);
+  text-transform: uppercase;
+}
+
+.axisValue {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.axisBlue {
+  color: var(--color-primary-container);
+}
+
+/* Ping dot — live data indicator (R-19 purpose: signals active benchmark delta measurement) */
+.pingWrapper {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.pingDot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  animation: gcPing 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Mobile: compress visual on small screens */
+@media (max-width: 480px) {
+  .panelTitle {
+    font-size: 10px;
+  }
+  .panelSub {
+    display: none;
+  }
+  .axisTag {
+    display: none;
+  }
+}
+
