@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import type { PageView } from './AboutUs'
 import styles from './Footer.module.css'
 
 const LOGO_SRC = '/Logo.png'
 
-interface FooterProps {
-  onNavigate?: (page: PageView, sectionId?: string) => void
-}
-
-function Footer({ onNavigate }: FooterProps) {
+function Footer() {
   const [logoFailed, setLogoFailed] = useState(false)
+
+  const handleBackToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
     <footer className={styles.footer}>
@@ -17,12 +17,7 @@ function Footer({ onNavigate }: FooterProps) {
         {/* Brand */}
         <a
           href="#hero"
-          onClick={(e) => {
-            if (onNavigate) {
-              e.preventDefault()
-              onNavigate('home', 'hero')
-            }
-          }}
+          onClick={handleBackToTop}
           className={styles.brand}
           aria-label="GrowaCapacity.ai — back to top"
         >

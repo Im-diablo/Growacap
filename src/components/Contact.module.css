@@ -2,9 +2,22 @@
    Reason (R-01, R-31): gradient serves hierarchy — draws eye downward to the focal CTA card */
 
 .section {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background: linear-gradient(to bottom, var(--color-surface-low), var(--color-surface-lowest));
   padding-block: var(--space-2xl);
+}
+
+.shaderLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.inner {
+  position: relative;
 }
 
 @media (min-width: 768px) {

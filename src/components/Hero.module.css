@@ -25,7 +25,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.4;
+  opacity: 1;
 }
 
 .bgGlow {
@@ -348,6 +348,93 @@
   padding-inline: 1.5rem;
 }
 
+/* ── Staggered Hero Entrance ── */
+@keyframes gcHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger1 {
+  animation: gcHeroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.stagger2 {
+  animation: gcHeroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.stagger3 {
+  animation: gcHeroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+.stagger4 {
+  animation: gcHeroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.stagger5 {
+  animation: gcHeroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+
+/* ── Animated SVG Schematic ── */
+@keyframes gcDashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes gcOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gcRadar {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.signalPath {
+  animation: gcDashFlow 2.6s linear infinite;
+}
+
+.signalPathReverse {
+  animation: gcDashFlow 3.2s linear infinite reverse;
+}
+
+.orbitRing {
+  transform-origin: 300px 225px;
+  animation: gcOrbit 42s linear infinite;
+}
+
+.orbitRingReverse {
+  transform-origin: 300px 225px;
+  animation: gcOrbit 28s linear infinite reverse;
+}
+
+.radarRing {
+  transform-origin: 300px 225px;
+  animation: gcRadar 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.radarRingDelayed {
+  transform-origin: 300px 225px;
+  animation: gcRadar 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
 /* Individual floating info panel */
 .infoPanel {
   background-color: rgba(255, 255, 255, 0.95);
@@ -359,14 +446,14 @@
   align-items: center;
   gap: 0.5rem;
   transition:
-    transform var(--transition-base),
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
     border-color var(--transition-base),
     box-shadow var(--transition-base);
 }
 
 .infoPanel:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-border-blue);
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--color-primary-container);
   box-shadow: var(--shadow-lg);
 }
 
@@ -395,12 +482,23 @@
 /* Axis labels */
 .axisTag {
   background-color: var(--color-surface-low);
+  border: 1px solid transparent;
   padding: 0.375rem 0.75rem;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   gap: 0.5rem;
   box-shadow: var(--shadow-sm);
+  transition:
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.axisTag:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-blue);
+  background-color: var(--color-surface-lowest);
 }
 
 .axisLabel {

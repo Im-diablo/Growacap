@@ -1,5 +1,6 @@
 import useScrollReveal from '../hooks/useScrollReveal'
 import useParallax from '../hooks/useParallax'
+import ShaderBackground from './ShaderBackground'
 import styles from './Hero.module.css'
 
 function Hero() {
@@ -21,6 +22,7 @@ function Hero() {
           from DESIGN.md "Purity and Precision / mathematical proportions". Opacity 40%,
           dash-pattern — present but non-dominant. */}
       <div className={styles.bgGeometry} aria-hidden="true">
+        <ShaderBackground />
         <div ref={glowParallaxRef} className={styles.bgGlow} />
         <svg
           ref={gridParallaxRef}
@@ -51,24 +53,25 @@ function Hero() {
             {/* Overline badge — from Stitch design.
                 Note R-09: label topic overlaps headline; kept per user design direction (R-37).
                 Using --color-primary (darker blue) for WCAG AA compliance on tinted bg (R-25). */}
-            <div className={styles.badge}>
+            <div className={`${styles.badge} ${styles.stagger1}`}>
               <span className={styles.badgeDot} aria-hidden="true" />
-              <span className={styles.badgeText}>EXPERTISE-DRIVEN AI EVALUATION</span>
+              <span className={styles.badgeText}>HUMAN EXPERT AI EVALUATION</span>
             </div>
 
-            <h1 id="hero-heading" className={styles.heading}>
-              Expert-built evaluation data for AI.
+            <h1 id="hero-heading" className={`${styles.heading} ${styles.stagger2}`}>
+              Expert AI evaluation, by the professionals who do the work.
             </h1>
 
-            <p className={styles.description}>
-              We work with practising experts in India to identify where AI models fall short on
-              real-world work.
+            <p className={`${styles.description} ${styles.stagger3}`}>
+              GrowaCapacity.ai provides human expert evaluation for AI models and LLMs. Practicing
+              professionals review your model&apos;s outputs, build evaluation datasets and
+              benchmark its performance, so you know how it holds up in the real world.
             </p>
 
-            {/* CTA row — arrow uses group-hover via CSS descendant selector (R-08: single arrow, directional purpose) */}
-            <div className={styles.ctaRow}>
+            {/* CTA row */}
+            <div className={`${styles.ctaRow} ${styles.stagger4}`}>
               <a href="#contact" onClick={handleCta} className={styles.ctaBtn}>
-                <span>Request a sample</span>
+                <span>Get in touch</span>
                 <span
                   className={`material-symbols-outlined ${styles.ctaArrow}`}
                   aria-hidden="true"
@@ -83,27 +86,30 @@ function Hero() {
                   style={{ fontSize: '18px', color: 'var(--color-primary-container)' }}
                   aria-hidden="true"
                 >
-                  lock
+                  public
                 </span>
-                <span>Samples are shared under NDA.</span>
+                <span>Based in India, working with AI teams worldwide.</span>
               </div>
             </div>
 
             {/* Technical metadata bar — Geist monospace, communicates data provenance */}
-            <div className={styles.metaBar} aria-label="Data context: location, methodology">
+            <div
+              className={`${styles.metaBar} ${styles.stagger5}`}
+              aria-label="Data context: location, methodology"
+            >
               <div className={styles.metaItem}>
                 <span className={styles.metaLabel}>LOC</span>
-                <span className={styles.metaValue}>IND / IN-GLOBAL</span>
+                <span className={styles.metaValue}>INDIA / GLOBAL</span>
               </div>
               <span className={styles.metaSep} aria-hidden="true">/</span>
               <div className={styles.metaItem}>
-                <span className={styles.metaLabel}>GROUND TRUTH</span>
-                <span className={`${styles.metaValue} ${styles.metaBlue}`}>EMPIRICAL</span>
+                <span className={styles.metaLabel}>FIRST FIELD</span>
+                <span className={`${styles.metaValue} ${styles.metaBlue}`}>MEDICAL AI</span>
               </div>
               <span className={styles.metaSep} aria-hidden="true">/</span>
               <div className={styles.metaItem}>
                 <span className={styles.metaLabel}>METHOD</span>
-                <span className={styles.metaValue}>DOMAIN PRACTITIONERS</span>
+                <span className={styles.metaValue}>HUMAN-IN-THE-LOOP</span>
               </div>
             </div>
           </div>
@@ -138,7 +144,15 @@ function Hero() {
                   strokeDasharray="3 3"
                   strokeWidth="1"
                 />
-                <circle cx="300" cy="225" r="160" stroke="currentColor" strokeWidth="1" opacity="0.6" />
+                <circle
+                  cx="300"
+                  cy="225"
+                  r="160"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  opacity="0.6"
+                  className={styles.orbitRing}
+                />
                 <circle
                   cx="300"
                   cy="225"
@@ -147,29 +161,43 @@ function Hero() {
                   strokeDasharray="2 4"
                   strokeWidth="1"
                   opacity="0.8"
+                  className={styles.orbitRingReverse}
                 />
                 <path
                   d="M120 120 L260 190 L340 190 L480 130"
                   stroke="#2563EB"
-                  strokeDasharray="4 4"
+                  strokeDasharray="6 6"
                   strokeWidth="1.5"
                   opacity="0.85"
+                  className={styles.signalPath}
                 />
                 <path
                   d="M130 330 L270 260 L340 260 L470 320"
                   stroke="#2563EB"
+                  strokeDasharray="6 6"
                   strokeWidth="1.5"
                   opacity="0.7"
+                  className={styles.signalPathReverse}
                 />
-                <path d="M300 90 L300 360" stroke="#2563EB" strokeWidth="1.5" />
+                <path d="M300 90 L300 360" stroke="#2563EB" strokeWidth="1.5" opacity="0.5" />
                 <circle cx="300" cy="225" r="8" fill="#2563EB" />
                 <circle
                   cx="300"
                   cy="225"
                   r="24"
                   stroke="#2563EB"
-                  strokeOpacity="0.3"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.25"
+                  className={styles.radarRing}
+                />
+                <circle
+                  cx="300"
+                  cy="225"
+                  r="40"
+                  stroke="#2563EB"
+                  strokeOpacity="0.18"
                   strokeWidth="1"
+                  className={styles.radarRingDelayed}
                 />
               </svg>
 

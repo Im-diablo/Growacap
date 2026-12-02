@@ -14,34 +14,34 @@ interface Pillar {
 
 const PILLARS: Pillar[] = [
   {
-    index: 'PILLAR 01',
-    tag: 'GROUNDING',
+    index: '01',
+    tag: 'OUTPUT REVIEW',
     icon: 'verified_user',
-    title: 'Human expertise',
+    title: 'Expert review of AI outputs',
     description:
-      'Focus on domain practitioners who understand actual edge cases and nuanced failure modes. We curate deep observational input directly from practicing subject-matter professionals.',
-    footerLeft: 'Practitioner Layer',
-    footerRight: 'India-based Experts',
+      'Practicing professionals assess model responses for reasoning, accuracy and safety in their field.',
+    footerLeft: 'Review Layer',
+    footerRight: 'Practicing Experts',
   },
   {
-    index: 'PILLAR 02',
-    tag: 'CONTEXT',
+    index: '02',
+    tag: 'DATASETS',
     icon: 'hub',
-    title: 'Real-world work',
+    title: 'AI evaluation datasets',
     description:
-      'Grounded in real workflows, authentic industry data, and contextual complexity. Beyond synthetic prompts, testing reflects the messy ambiguities of live operational production.',
-    footerLeft: 'Context Protocol',
-    footerRight: 'Authentic Workflows',
+      'Custom evaluation sets created and reviewed by domain experts to reflect real-world complexity.',
+    footerLeft: 'Data Protocol',
+    footerRight: 'Domain-Reviewed',
   },
   {
-    index: 'PILLAR 03',
-    tag: 'RIGOR',
+    index: '03',
+    tag: 'BENCHMARKING',
     icon: 'analytics',
-    title: 'AI evaluation',
+    title: 'AI benchmarking',
     description:
-      'Rigorous, structured benchmarks designed to identify capability gaps before deployment. We build empirical frameworks that expose brittle reasoning and systemic inaccuracies.',
-    footerLeft: 'Deployment Stage',
-    footerRight: 'Pre-release Stress',
+      'Custom benchmarks and clear frameworks for measuring real-world performance across your models.',
+    footerLeft: 'Framework',
+    footerRight: 'Real-World Rigor',
   },
 ]
 
@@ -56,9 +56,9 @@ function OurFocus() {
       <div className="container">
         {/* Section header */}
         <div ref={headerRef} className={styles.header}>
-          <span className={styles.sectionLabel}>Our focus</span>
+          <span className={styles.sectionLabel}>What we do</span>
           <h2 id="our-focus-heading" className={styles.heading}>
-            Making AI evaluation more grounded in real-world expertise.
+            Human-in-the-loop evaluation from practicing professionals.
           </h2>
         </div>
 
@@ -96,11 +96,12 @@ function OurFocus() {
         {/* Methodology convergence diagram */}
         <div ref={convergenceRef} className={styles.convergence}>
           <div className={styles.convergenceText}>
-            <span className={styles.convergenceLabel}>Methodology Convergence</span>
-            <h4 className={styles.convergenceTitle}>The Verified Evaluation Matrix</h4>
+            <span className={styles.convergenceLabel}>How it works</span>
+            <h4 className={styles.convergenceTitle}>Actionable expert-reviewed LLM evaluation</h4>
             <p className={styles.convergenceDesc}>
-              Where practitioner judgment, workplace telemetry, and testing rigor merge to isolate
-              genuine operational competence from superficial pattern completion.
+              AI teams bring their evaluation needs. Practicing experts bring their professional
+              judgment. We bring the two together and deliver expert-reviewed LLM evaluation your
+              team can act on.
             </p>
           </div>
 
@@ -117,22 +118,42 @@ function OurFocus() {
               <g stroke="currentColor" strokeWidth="1.5">
                 <circle cx="50" cy="50" r="16" fill="#eff4ff" stroke="#2563eb" />
                 <path d="M50 42 L50 58 M42 50 L58 50" stroke="#2563eb" strokeWidth="1.5" />
-                <path d="M70 50 C 160 50, 180 50, 240 50" stroke="#49607c" strokeDasharray="3 3" />
+                <path
+                  d="M70 50 C 160 50, 180 50, 240 50"
+                  stroke="#49607c"
+                  strokeDasharray="4 4"
+                  className={styles.flowLine}
+                />
                 <path
                   d="M50 20 C 140 20, 190 40, 240 50"
                   stroke="#2563eb"
-                  strokeDasharray="2 2"
-                  opacity="0.6"
+                  strokeDasharray="3 4"
+                  opacity="0.7"
+                  className={styles.flowLineSlow}
                 />
                 <path
                   d="M50 80 C 140 80, 190 60, 240 50"
                   stroke="#2563eb"
-                  strokeDasharray="2 2"
-                  opacity="0.6"
+                  strokeDasharray="3 4"
+                  opacity="0.7"
+                  className={styles.flowLineSlow}
                 />
                 <rect x="240" y="32" width="110" height="36" rx="6" fill="#2563eb" stroke="#004ac6" />
-                <path d="M350 50 L440 50" stroke="#2563eb" strokeWidth="2" />
-                <circle cx="470" cy="50" r="18" fill="#d3e4fe" stroke="#2563eb" />
+                <path
+                  d="M350 50 L440 50"
+                  stroke="#2563eb"
+                  strokeWidth="2"
+                  strokeDasharray="6 4"
+                  className={styles.flowLine}
+                />
+                <circle
+                  cx="470"
+                  cy="50"
+                  r="18"
+                  fill="#d3e4fe"
+                  stroke="#2563eb"
+                  className={styles.outputRing}
+                />
                 <circle cx="470" cy="50" r="8" fill="#2563eb" />
               </g>
               <text

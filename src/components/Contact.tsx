@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
+import ShaderBackground from './ShaderBackground'
 import styles from './Contact.module.css'
 
 interface SampleRequest {
@@ -10,11 +11,11 @@ interface SampleRequest {
 type SubmitStatus = 'idle' | 'submitted'
 
 const DOMAIN_OPTIONS = [
-  { value: 'code', label: 'Technical / Code & Architecture' },
-  { value: 'finance', label: 'Finance & Quantitative Analysis' },
-  { value: 'legal', label: 'Legal & Regulatory Compliance' },
-  { value: 'clinical', label: 'Clinical & Medical Diagnostics' },
-  { value: 'multimodal', label: 'Multi-modal & Complex Workflows' },
+  { value: 'ai-team-medical', label: 'AI Team — Medical AI / Clinical LLM Evaluation' },
+  { value: 'ai-team-datasets', label: 'AI Team — Custom Evaluation Datasets & Benchmarking' },
+  { value: 'ai-team-other', label: 'AI Team — Other Domain Evaluation' },
+  { value: 'expert-doctor', label: 'Doctor / Clinician — Join Expert Reviewer Network' },
+  { value: 'expert-other', label: 'Other Domain Professional — Join Expert Network' },
 ]
 
 function Contact() {
@@ -56,7 +57,10 @@ function Contact() {
 
   return (
     <section className={styles.section} id="contact" aria-labelledby="contact-heading">
-      <div className="container">
+      <div className={styles.shaderLayer} aria-hidden="true">
+        <ShaderBackground intensity={0.65} />
+      </div>
+      <div className={`container ${styles.inner}`}>
         <div ref={cardRef} className={styles.card}>
           {/* Header */}
           <div className={styles.cardHeader}>
@@ -66,9 +70,12 @@ function Contact() {
               </span>
             </div>
             <h2 id="contact-heading" className={styles.heading}>
-              Interested in a sample?
+              Get in touch
             </h2>
-            <p className={styles.description}>Get in touch to explore our evaluation data.</p>
+            <p className={styles.description}>
+              AI teams: talk to us about evaluating your model. Doctors and other professionals:
+              join our network of expert reviewers.
+            </p>
           </div>
 
           {status === 'idle' ? (
@@ -114,10 +121,10 @@ function Contact() {
                 )}
               </div>
 
-              {/* AI Team / Domain Focus */}
+              {/* Inquiry Type / Focus */}
               <div className={styles.fieldGroup}>
                 <label className={styles.label} htmlFor="domain-focus">
-                  AI Team / Domain Focus
+                  How can we help?
                 </label>
                 <div className={styles.inputWrapper}>
                   <span
@@ -138,7 +145,7 @@ function Contact() {
                     aria-describedby={domainError ? 'domain-error' : undefined}
                   >
                     <option value="" disabled>
-                      Select primary evaluation domain
+                      Select AI team inquiry or expert reviewer role
                     </option>
                     {DOMAIN_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -155,7 +162,7 @@ function Contact() {
                 </div>
                 {domainError && (
                   <p id="domain-error" className={styles.fieldError} role="alert">
-                    Please select a domain focus.
+                    Please select an inquiry type.
                   </p>
                 )}
               </div>
@@ -163,7 +170,7 @@ function Contact() {
               {/* Submit + trust note */}
               <div className={styles.formActions}>
                 <button type="submit" className={styles.submitBtn}>
-                  <span>Request a sample</span>
+                  <span>Get in touch</span>
                   <span
                     className={`material-symbols-outlined ${styles.submitArrow}`}
                     aria-hidden="true"
@@ -178,9 +185,9 @@ function Contact() {
                     style={{ fontSize: '18px', color: 'var(--color-primary-container)' }}
                     aria-hidden="true"
                   >
-                    lock
+                    public
                   </span>
-                  <span>Samples are shared under NDA.</span>
+                  <span>Based in India | Working with AI teams worldwide.</span>
                 </div>
               </div>
             </form>

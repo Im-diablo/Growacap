@@ -1,219 +1,119 @@
 import useScrollReveal from '../hooks/useScrollReveal'
-import useParallax from '../hooks/useParallax'
 import styles from './AboutUs.module.css'
 
-export type PageView = 'home' | 'about'
-
-interface AboutUsProps {
-  onNavigate: (page: PageView, sectionId?: string) => void
+interface Leader {
+  initials: string
+  name: string
+  role: string
+  bio: string
 }
 
-interface Principle {
-  index: string
-  icon: string
-  title: string
-  description: string
-}
-
-const PRINCIPLES: Principle[] = [
+const LEADERSHIP: Leader[] = [
   {
-    index: '01',
-    icon: 'person_check',
-    title: 'Practitioner-led evaluation',
-    description:
-      'Every evaluation task is shaped and reviewed by practising domain experts in India who work with real-world edge cases daily.',
+    initials: 'PG',
+    name: 'Mr. Piyush Goel',
+    role: 'Founder & Chairman',
+    bio: 'A Chartered Accountant with a career spanning finance, healthcare and international markets since 1996. He founded a healthcare skill-development company, acquired in 2020, and is associated with a healthcare equipment export business that supplies 16 countries. He is also a trustee of a medical college and hospital.',
   },
   {
-    index: '02',
-    icon: 'work_history',
-    title: 'Grounded in real workflows',
-    description:
-      'We focus on authentic, ambiguous professional work rather than synthetic prompts or isolated textbook questions.',
+    initials: 'AG',
+    name: 'Avennya Goel',
+    role: 'Director, Strategy & AI Evaluation',
+    bio: "Leads business strategy, service development and the company's AI evaluation work. She has worked at Mercor on AI-driven workflows and at Deloitte on financial analysis and performance evaluation, with over four years of experience across finance, analytics and AI. She holds an MBA from Babson College.",
   },
   {
-    index: '03',
-    icon: 'balance',
-    title: 'Independent from training',
-    description:
-      'Evaluation suites are kept decoupled from fine-tuning datasets so teams get an unbiased view of model capabilities.',
-  },
-  {
-    index: '04',
-    icon: 'lock',
-    title: 'Shared under NDA',
-    description:
-      'Sample packets and evaluation data are shared directly under NDA to protect benchmark integrity for AI teams.',
+    initials: 'IG',
+    name: 'Isshaan Goel',
+    role: 'Co-Founder, Growth & Partnerships',
+    bio: "Works on growth and partnerships, reaching out to AI teams and helping build the company's network of experts. He is studying Economics and Finance at Shiv Nadar University and has led sustainability initiatives and worked on technology projects, including building machines at IIT Delhi.",
   },
 ]
 
-const DOMAINS = [
-  { name: 'Code & Architecture', detail: 'System design, debugging, and production constraints' },
-  { name: 'Finance & Quantitative', detail: 'Analytical reasoning and regulatory precision' },
-  { name: 'Legal & Compliance', detail: 'Statutory interpretation and precedent nuance' },
-  { name: 'Clinical & Medical', detail: 'Diagnostic pathways and real-case ambiguity' },
-]
-
-function AboutUs({ onNavigate }: AboutUsProps) {
-  const heroRef = useScrollReveal<HTMLDivElement>(0.08)
-  const storyRef = useScrollReveal<HTMLDivElement>(0.1, 80)
-  const domainsRef = useScrollReveal<HTMLDivElement>(0.1, 120)
-  const ctaRef = useScrollReveal<HTMLDivElement>(0.1, 100)
-  const gridParallaxRef = useParallax<SVGSVGElement>(0.14, 36)
+function AboutUs() {
+  const whoRef = useScrollReveal<HTMLDivElement>(0.08)
+  const leadershipRef = useScrollReveal<HTMLDivElement>(0.08, 80)
 
   return (
-    <div className={styles.page}>
-      {/* ── Page Header ── */}
-      <section className={styles.heroSection} aria-labelledby="about-heading">
-        <div className={styles.bgGeometry} aria-hidden="true">
-          <svg
-            ref={gridParallaxRef}
-            className={styles.bgGrid}
-            width="100%"
-            height="100%"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <pattern id="about-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-                <path
-                  d="M 48 0 L 0 0 0 48"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="0.75"
-                  strokeDasharray="2 4"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#about-grid)" />
-          </svg>
-        </div>
-
-        <div className={`container ${styles.heroInner}`}>
-          <div ref={heroRef} className={styles.heroContent}>
-            <button
-              type="button"
-              onClick={() => onNavigate('home', 'hero')}
-              className={styles.backLink}
-            >
-              <span className={`material-symbols-outlined ${styles.backArrow}`} aria-hidden="true">
-                arrow_back
-              </span>
-              <span>Back to overview</span>
-            </button>
-
-            <span className={styles.overline}>About GrowaCapacity.ai</span>
-
-            <h1 id="about-heading" className={styles.heading}>
-              Grounded in practice. Built for empirical AI evaluation.
-            </h1>
-
-            <p className={styles.lead}>
-              GrowaCapacity.ai is based in India. We work with practising domain experts to
-              identify where AI models fall short on real-world work, giving AI teams independent
-              evaluation data they can trust.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Mission & Operating Principles ── */}
-      <section className={styles.principlesSection} aria-labelledby="principles-heading">
+    <div id="about" className={styles.wrapper}>
+      {/* ── Who we are & Mission / Vision ── */}
+      <section className={styles.whoSection} aria-labelledby="about-heading">
         <div className="container">
-          <div ref={storyRef} className={styles.splitGrid}>
-            <div className={styles.narrativeCol}>
-              <span className={styles.sectionLabel}>Why we exist</span>
-              <h2 id="principles-heading" className={styles.sectionHeading}>
-                Closing the gap between benchmark scores and real-world capability.
+          <div ref={whoRef} className={styles.whoContainer}>
+            <div className={styles.narrativeHeader}>
+              <span className={styles.sectionLabel}>Who we are</span>
+              <h2 id="about-heading" className={styles.sectionHeading}>
+                An AI evaluation company based in India, working with AI teams worldwide.
               </h2>
-              <p className={styles.bodyCopy}>
-                Standard benchmarks often measure surface-level pattern completion. In practice,
-                AI teams need to know how models behave when confronted with messy context,
-                domain-specific constraints, and multi-step professional judgment.
-              </p>
-              <p className={styles.bodyCopy}>
-                By collaborating directly with practising specialists across India, we build
-                structured evaluation data that surfaces subtle reasoning failures before models
-                reach production.
+              <p className={styles.lead}>
+                We supply expert data and human-in-the-loop evaluation from practicing
+                professionals. We are starting with medical AI and will expand into more fields.
               </p>
             </div>
 
-            <div className={styles.principlesGrid}>
-              {PRINCIPLES.map((item) => (
-                <article key={item.index} className={styles.principleCard}>
-                  <div className={styles.principleTop}>
-                    <div className={styles.principleIcon}>
-                      <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
-                        {item.icon}
-                      </span>
-                    </div>
-                    <span className={styles.principleIndex}>{item.index}</span>
+            <div className={styles.mvGrid} aria-label="Mission and Vision">
+              <article className={styles.mvCard}>
+                <div className={styles.mvTop}>
+                  <div className={styles.mvIcon} aria-hidden="true">
+                    <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>
+                      flag
+                    </span>
                   </div>
-                  <h3 className={styles.principleTitle}>{item.title}</h3>
-                  <p className={styles.principleDesc}>{item.description}</p>
-                </article>
-              ))}
+                  <span className={styles.mvLabel}>Mission</span>
+                </div>
+                <p className={styles.mvText}>
+                  To make sure AI is evaluated on expert reasoning, contextual accuracy and
+                  real-world performance.
+                </p>
+              </article>
+
+              <article className={styles.mvCard}>
+                <div className={styles.mvTop}>
+                  <div className={styles.mvIcon} aria-hidden="true">
+                    <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>
+                      visibility
+                    </span>
+                  </div>
+                  <span className={styles.mvLabel}>Vision</span>
+                </div>
+                <p className={styles.mvText}>
+                  To build a globally recognized Indian enterprise in AI evaluation.
+                </p>
+              </article>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Domain Coverage ── */}
-      <section className={styles.domainsSection} aria-labelledby="domains-heading">
+      {/* ── Leadership ── */}
+      <section className={styles.leadershipSection} aria-labelledby="leadership-heading">
         <div className="container">
-          <div ref={domainsRef} className={styles.domainsBox}>
+          <div ref={leadershipRef} className={styles.leadershipBox}>
             <div className={styles.domainsHeader}>
-              <span className={styles.sectionLabel}>Practitioner network</span>
-              <h2 id="domains-heading" className={styles.domainsHeading}>
-                Domain expertise across core evaluation areas
+              <span className={styles.sectionLabel}>Leadership</span>
+              <h2 id="leadership-heading" className={styles.domainsHeading}>
+                Experienced across healthcare, finance, AI workflows and international business.
               </h2>
               <p className={styles.domainsSub}>
-                Based in India, collaborating with practising specialists who evaluate model outputs
-                against real professional standards.
+                Our leadership brings together experience in healthcare, finance, AI workflows and
+                international business.
               </p>
             </div>
 
-            <div className={styles.domainsList}>
-              {DOMAINS.map((domain) => (
-                <div key={domain.name} className={styles.domainCard}>
-                  <h3 className={styles.domainName}>{domain.name}</h3>
-                  <p className={styles.domainDetail}>{domain.detail}</p>
-                </div>
+            <div className={styles.leadershipGrid}>
+              {LEADERSHIP.map((leader) => (
+                <article key={leader.name} className={styles.leaderCard}>
+                  <div className={styles.leaderHeader}>
+                    <div className={styles.leaderAvatar} aria-hidden="true">
+                      {leader.initials}
+                    </div>
+                    <div>
+                      <h3 className={styles.leaderName}>{leader.name}</h3>
+                      <p className={styles.leaderRole}>{leader.role}</p>
+                    </div>
+                  </div>
+                  <p className={styles.leaderBio}>{leader.bio}</p>
+                </article>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Bottom CTA ── */}
-      <section className={styles.ctaSection} aria-labelledby="about-cta-heading">
-        <div className="container">
-          <div ref={ctaRef} className={styles.ctaCard}>
-            <div>
-              <h2 id="about-cta-heading" className={styles.ctaHeading}>
-                Interested in a sample?
-              </h2>
-              <p className={styles.ctaDesc}>
-                Get in touch to explore our evaluation data. Samples are shared under NDA.
-              </p>
-            </div>
-
-            <div className={styles.ctaActions}>
-              <button
-                type="button"
-                onClick={() => onNavigate('home', 'contact')}
-                className={styles.primaryBtn}
-              >
-                <span>Request a sample</span>
-                <span className={`material-symbols-outlined ${styles.btnArrow}`} aria-hidden="true">
-                  arrow_forward
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('home', 'our-focus')}
-                className={styles.secondaryBtn}
-              >
-                Explore our focus
-              </button>
             </div>
           </div>
         </div>
@@ -223,4 +123,3 @@ function AboutUs({ onNavigate }: AboutUsProps) {
 }
 
 export default AboutUs
-

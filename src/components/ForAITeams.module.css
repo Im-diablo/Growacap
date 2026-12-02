@@ -226,6 +226,15 @@
   font-weight: 700;
   color: var(--color-primary);
   letter-spacing: 0.02em;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-low);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.pipelineStep:hover .stepNumber {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
 }
 
 .stepTitle {
@@ -335,12 +344,38 @@
   flex-shrink: 0;
 }
 
-/* Thin vertical connector between steps */
+/* Thin vertical connector between steps with animated pulse */
+@keyframes gcStepFlow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
 .stepConnector {
+  position: relative;
+  overflow: hidden;
   width: 2px;
   height: 1.5rem;
-  background-color: rgba(37, 99, 235, 0.3);
+  background-color: rgba(37, 99, 235, 0.22);
   margin-inline: auto;
   margin-block: -4px;
+}
+
+.stepConnector::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, var(--color-primary-container), transparent);
+  animation: gcStepFlow 2.2s ease-in-out infinite;
 }
 

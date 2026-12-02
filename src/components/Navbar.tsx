@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
 import useScrollProgress from '../hooks/useScrollProgress'
-import type { PageView } from './AboutUs'
 import styles from './Navbar.module.css'
 
 const LOGO_SRC = '/Logo.png'
@@ -8,23 +7,17 @@ const LOGO_SRC = '/Logo.png'
 interface NavItem {
   label: string
   href: string
-  page: PageView
   sectionId: string
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Our Focus', href: '#our-focus', page: 'home', sectionId: 'our-focus' },
-  { label: 'For AI Teams', href: '#for-ai-teams', page: 'home', sectionId: 'for-ai-teams' },
-  { label: 'About Us', href: '#about', page: 'about', sectionId: 'about' },
-  { label: 'Contact', href: '#contact', page: 'home', sectionId: 'contact' },
+  { label: 'What We Do', href: '#our-focus', sectionId: 'our-focus' },
+  { label: 'Medical AI', href: '#for-ai-teams', sectionId: 'for-ai-teams' },
+  { label: 'About Us', href: '#about', sectionId: 'about' },
+  { label: 'Contact', href: '#contact', sectionId: 'contact' },
 ]
 
-interface NavbarProps {
-  currentPage: PageView
-  onNavigate: (page: PageView, sectionId?: string) => void
-}
-
-function Navbar({ currentPage, onNavigate }: NavbarProps) {
+function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoFailed, setLogoFailed] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -32,43 +25,70 @@ function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
 
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, page: PageView, sectionId?: string) => {
+  const scrollTo = useCallback((href: string) => {
+    const target = document.querySelector(href)
+    if (target !== null) {
+      target.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [])
+
+  const handleLinkClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       e.preventDefault()
       closeMenu()
-      onNavigate(page, sectionId)
+      scrollTo(href)
     },
-    [closeMenu, onNavigate],
+    [closeMenu, scrollTo],
   )
 
-  // Active section tracking when on the Home page
+  // Deterministic active section tracking on scroll
   useEffect(() => {
-    if (currentPage === 'about') {
-      setActiveSection('about')
-      return
+    let rafId = 0
+
+    const updateActive = () => {
+      rafId = 0
+      const marker = window.innerHeight * 0.38
+      let current = ''
+
+      for (const { sectionId } of NAV_ITEMS) {
+        const el = document.getElementById(sectionId)
+        if (el === null) continue
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= marker && rect.bottom > marker) {
+          current = sectionId
+          break
+        }
+      }
+
+      // If scrolled to the very bottom, ensure Contact is active
+      if (
+        current === '' &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40
+      ) {
+        current = 'contact'
+      }
+
+      setActiveSection(current)
     }
 
-    setActiveSection('')
-    const observers: IntersectionObserver[] = []
+    const onScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateActive)
+      }
+    }
 
-    NAV_ITEMS.filter((item) => item.page === 'home').forEach(({ sectionId }) => {
-      const el = document.getElementById(sectionId)
-      if (el === null) return
-      const obs = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0]
-          if (entry !== undefined && entry.isIntersecting) {
-            setActiveSection(sectionId)
-          }
-        },
-        { rootMargin: '-40% 0px -55% 0px' },
-      )
-      obs.observe(el)
-      observers.push(obs)
-    })
+    updateActive()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
 
-    return () => observers.forEach((obs) => obs.disconnect())
-  }, [currentPage])
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
+  }, [])
 
   // Escape closes mobile menu (R-32: dialogs closable with Escape)
   useEffect(() => {
@@ -83,10 +103,10 @@ function Navbar({ currentPage, onNavigate }: NavbarProps) {
   return (
     <header className={styles.header} role="banner">
       <div className={`container ${styles.inner}`}>
-        {/* Logo — links to top of home page */}
+        {/* Logo — links to top of page */}
         <a
           href="#hero"
-          onClick={(e) => handleNavClick(e, 'home', 'hero')}
+          onClick={(e) => handleLinkClick(e, '#hero')}
           className={styles.logo}
           aria-label="GrowaCapacity.ai — go to top"
         >
@@ -106,19 +126,17 @@ function Navbar({ currentPage, onNavigate }: NavbarProps) {
           )}
         </a>
 
-        {/* Desktop navigation (R-24: all links point to real destinations) */}
+        {/* Desktop navigation (R-24: all links point to real sections) */}
         <nav className={styles.desktopNav} aria-label="Site navigation">
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              (item.page === 'about' && currentPage === 'about') ||
-              (item.page === 'home' && currentPage === 'home' && activeSection === item.sectionId)
+            const isActive = activeSection === item.sectionId
             return (
               <a
                 key={item.sectionId}
                 href={item.href}
-                onClick={(e) => handleNavClick(e, item.page, item.sectionId)}
+                onClick={(e) => handleLinkClick(e, item.href)}
                 className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? 'true' : undefined}
               >
                 {item.label}
               </a>
@@ -130,10 +148,10 @@ function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <div className={styles.actions}>
           <a
             href="#contact"
-            onClick={(e) => handleNavClick(e, 'home', 'contact')}
+            onClick={(e) => handleLinkClick(e, '#contact')}
             className={styles.ctaBtn}
           >
-            <span>Request a sample</span>
+            <span>Get in touch</span>
             <span className={`material-symbols-outlined ${styles.ctaArrow}`} aria-hidden="true">
               arrow_forward
             </span>
@@ -167,14 +185,12 @@ function Navbar({ currentPage, onNavigate }: NavbarProps) {
           aria-label="Mobile site navigation"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              (item.page === 'about' && currentPage === 'about') ||
-              (item.page === 'home' && currentPage === 'home' && activeSection === item.sectionId)
+            const isActive = activeSection === item.sectionId
             return (
               <a
                 key={item.sectionId}
                 href={item.href}
-                onClick={(e) => handleNavClick(e, item.page, item.sectionId)}
+                onClick={(e) => handleLinkClick(e, item.href)}
                 className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`}
               >
                 {item.label}
@@ -183,10 +199,10 @@ function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
           <a
             href="#contact"
-            onClick={(e) => handleNavClick(e, 'home', 'contact')}
+            onClick={(e) => handleLinkClick(e, '#contact')}
             className={styles.mobileCtaBtn}
           >
-            Request a sample
+            Get in touch
           </a>
         </nav>
       )}

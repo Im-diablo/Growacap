@@ -11,21 +11,21 @@ interface Feature {
 const FEATURES: Feature[] = [
   {
     icon: 'fact_check',
-    title: 'Objective verification',
+    title: 'Human expert judgment, not just automated scores',
     description:
-      'Evaluation suites decoupled from fine-tuning datasets, providing unbiased performance truth across mission-critical execution.',
+      'Practicing professionals assess model responses for clinical reasoning, contextual accuracy and safety.',
   },
   {
-    icon: 'warning',
-    title: 'Real-world failure mode discovery',
+    icon: 'medical_services',
+    title: 'Starting with medicine, built to grow into new fields',
     description:
-      'Systematic pinpointing of subtle hallucinations, domain-specific edge fractures, and fragile multi-step reasoning breakdowns.',
+      'Our first field is healthcare, with a foundation designed to expand into additional expert domains.',
   },
   {
     icon: 'groups',
-    title: 'High-fidelity expert consensus',
+    title: 'Leadership experienced in healthcare, AI workflows and international business',
     description:
-      'Evaluations backed by cross-verified practitioner consensus in India, delivering nuanced critique grounded in true professional standards.',
+      'Combining deep experience in healthcare institutions, AI workflows, finance and global partnerships.',
   },
 ]
 
@@ -42,27 +42,27 @@ interface PipelineStep {
 const PIPELINE: PipelineStep[] = [
   {
     number: '01',
-    title: 'Input Evaluation Suite',
-    note: 'Raw Task Spec',
-    body: 'Domain tasks calibrated to simulate multi-layered technical, quantitative, and legal workflows.',
-    tags: ['Real-World Artifacts', 'Ambiguous Contexts'],
+    title: 'AI Teams',
+    note: 'Evaluation Needs',
+    body: 'AI teams bring their evaluation needs, model outputs, and domain-specific benchmarking goals.',
+    tags: ['LLM Outputs', 'Clinical & Domain Tasks'],
   },
   {
     number: '02',
-    title: 'Expert Verification Layer',
-    note: 'Domain Specialists',
-    body: 'Practicing specialists in India execute empirical cross-validation, annotating failure modes and cognitive blindspots.',
-    domains: ['Clinical / Med', 'Code / Eng', 'Finance & Law'],
+    title: 'Practicing Clinicians & Experts',
+    note: 'Expert Judgment',
+    body: 'Practicing doctors and clinicians review medical AI outputs and create clinician-reviewed evaluation data.',
+    domains: ['Clinical Reasoning', 'Contextual Accuracy', 'Patient Safety'],
   },
   {
     number: '03',
-    title: 'Capability Diagnostic Matrix',
+    title: 'Actionable LLM Evaluation',
     note: 'Delivered Packet',
-    body: 'Granular accuracy metrics, reasoning breakdown logs, and edge-failure heatmaps formatted for ML research teams.',
+    body: 'We bring the two together and deliver expert-reviewed evaluation datasets and benchmarks your team can act on.',
     legend: [
-      { color: 'var(--color-primary)', label: 'Reasoning Drift' },
-      { color: 'var(--color-primary-container)', label: 'Edge Fractures' },
-      { color: '#4e565d', label: 'Consensus Deltas' },
+      { color: 'var(--color-primary)', label: 'Expert Review' },
+      { color: 'var(--color-primary-container)', label: 'Evaluation Datasets' },
+      { color: '#4e565d', label: 'Benchmarking' },
     ],
   },
 ]
@@ -79,14 +79,14 @@ function ForAITeams() {
           {/* Left: copy + feature list */}
           <div ref={contentRef} className={styles.content}>
             <div>
-              <span className={styles.sectionLabel}>For AI teams</span>
+              <span className={styles.sectionLabel}>Medical AI evaluation</span>
               <h2 id="for-ai-teams-heading" className={styles.heading}>
-                Independent, expert-led evaluation data to better understand model capabilities.
+                Clinician-reviewed evaluation for medical AI.
               </h2>
               <p className={styles.description}>
-                Leading frontier labs and enterprise AI developers require uncompromised
-                verification. We surface precise capability thresholds without vendor distortion,
-                speculative benchmarks, or synthetic noise.
+                Our first field is healthcare. Practicing doctors and clinicians review medical AI
+                outputs, create clinician-reviewed evaluation data and benchmark medical LLMs on
+                clinical reasoning, contextual accuracy and patient safety.
               </p>
             </div>
 

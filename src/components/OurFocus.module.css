@@ -269,3 +269,32 @@
   overflow: visible;
 }
 
+@keyframes gcConvergenceFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes gcNodeBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.flowLine {
+  animation: gcConvergenceFlow 1.8s linear infinite;
+}
+
+.flowLineSlow {
+  animation: gcConvergenceFlow 2.6s linear infinite;
+}
+
+.outputRing {
+  transform-origin: 470px 50px;
+  animation: gcNodeBreathe 2.8s ease-in-out infinite;
+}
+
