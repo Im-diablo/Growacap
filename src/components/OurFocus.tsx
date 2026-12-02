@@ -109,7 +109,7 @@ function OurFocus() {
           <div ref={diagramParallaxRef} className={styles.convergenceDiagram}>
             <svg
               className={styles.convergenceSvg}
-              viewBox="0 0 560 100"
+              viewBox="0 0 620 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-label="Convergence synthesis diagram"

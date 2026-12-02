@@ -229,7 +229,7 @@
   transform: translateX(4px);
 }
 
-/* NDA trust note */
+/* Trust note */
 .trustNote {
   display: flex;
   align-items: center;
@@ -237,7 +237,7 @@
   font-family: var(--font-body);
   font-size: var(--text-body-sm);
   color: var(--color-secondary-text);
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 /* ── Technical metadata bar ── */
@@ -247,7 +247,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 0.75rem 1.25rem;
   padding-top: var(--space-md);
 }
 

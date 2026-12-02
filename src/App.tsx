@@ -1,3 +1,4 @@
+import useSmoothScroll from './hooks/useSmoothScroll'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import OurFocus from './components/OurFocus'
@@ -7,6 +8,8 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
+  useSmoothScroll()
+
   return (
     <>
       <a href="#main-content" className="skip-link">
