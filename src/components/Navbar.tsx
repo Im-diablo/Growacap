@@ -102,7 +102,7 @@ function Navbar() {
 
   return (
     <header className={styles.header} role="banner">
-      <div className={`container ${styles.inner}`}>
+      <div className={styles.inner}>
         {/* Logo — links to top of page */}
         <a
           href="#hero"
@@ -170,11 +170,11 @@ function Navbar() {
             </span>
           </button>
         </div>
-      </div>
 
-      {/* Scroll progress bar */}
-      <div className={styles.progressTrack} aria-hidden="true">
-        <div ref={progressRef} className={styles.progressBar} />
+        {/* Scroll progress bar clipped inside pill */}
+        <div className={styles.progressTrack} aria-hidden="true">
+          <div ref={progressRef} className={styles.progressBar} />
+        </div>
       </div>
 
       {/* Mobile nav panel */}

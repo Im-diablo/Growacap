@@ -1,24 +1,60 @@
-/* ── Sticky header ── */
-/* Reason (R-31): sticky nav preserves orientation and CTA access on long scroll */
+/* ── Floating Translucent Liquid Glass Pill Header ── */
+/* Reason (R-10, R-31): single glassmorphic element — floating pill preserves orientation over any section */
 
 .header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
   z-index: 50;
   width: 100%;
-  /* Glassmorphism: 1 element only — header backdrop. Purpose: readable over hero gradient (R-10) */
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(195, 198, 215, 0.4);
+  padding-inline: var(--margin-mobile);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding-inline: var(--gutter);
+  }
 }
 
 .inner {
-  height: 5.5rem;
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  max-width: 1240px;
+  width: 100%;
+  height: 4.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gutter);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(239, 246, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(37, 99, 235, 0.08),
+    0 12px 32px -6px rgba(16, 42, 69, 0.10),
+    0 2px 8px -2px rgba(37, 99, 235, 0.06);
+  transition:
+    box-shadow var(--transition-base),
+    background var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: 1.75rem;
+  }
 }
 
 /* ── Logo ── */
@@ -147,8 +183,8 @@
   justify-content: center;
   gap: 0.375rem;
   height: 2.5rem;
-  padding-inline: var(--space-md);
-  border-radius: var(--radius-sm);
+  padding-inline: 1.125rem;
+  border-radius: 9999px;
   background-color: var(--color-primary-container);
   color: var(--color-on-primary);
   font-family: var(--font-body);
@@ -171,12 +207,10 @@
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 100%);
   transform: skewX(-20deg);
   transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -270,12 +304,26 @@
 
 /* ── Mobile menu ── */
 .mobileMenu {
+  pointer-events: auto;
+  max-width: 1240px;
+  margin-inline: auto;
+  margin-top: 0.5rem;
   display: flex;
   flex-direction: column;
-  padding: var(--space-md) var(--margin-mobile) var(--space-lg);
+  padding: var(--space-md);
   gap: 0.25rem;
-  border-top: 1px solid rgba(195, 198, 215, 0.4);
-  background-color: rgba(255, 255, 255, 0.98);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(239, 246, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 32px -6px rgba(16, 42, 69, 0.14);
   animation: gcSlideDown 0.15s ease;
 }
 
@@ -325,4 +373,3 @@
 .mobileCtaBtn:hover {
   background-color: var(--color-primary);
 }
-
