@@ -11,10 +11,9 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'What We Do', href: '#our-focus', sectionId: 'our-focus' },
-  { label: 'Medical AI', href: '#for-ai-teams', sectionId: 'for-ai-teams' },
-  { label: 'About Us', href: '#about', sectionId: 'about' },
-  { label: 'Contact', href: '#contact', sectionId: 'contact' },
+  { label: 'What we do', href: '#our-focus', sectionId: 'our-focus' },
+  { label: 'How it works', href: '#how-it-works', sectionId: 'how-it-works' },
+  { label: 'Leadership', href: '#leadership', sectionId: 'leadership' },
 ]
 
 function Navbar() {
@@ -151,7 +150,7 @@ function Navbar() {
             onClick={(e) => handleLinkClick(e, '#contact')}
             className={styles.ctaBtn}
           >
-            <span>Get in touch</span>
+            <span>Talk to us</span>
             <span className={`material-symbols-outlined ${styles.ctaArrow}`} aria-hidden="true">
               arrow_forward
             </span>
@@ -170,11 +169,11 @@ function Navbar() {
             </span>
           </button>
         </div>
+      </div>
 
-        {/* Scroll progress bar clipped inside pill */}
-        <div className={styles.progressTrack} aria-hidden="true">
-          <div ref={progressRef} className={styles.progressBar} />
-        </div>
+      {/* Scroll progress bar */}
+      <div className={styles.progressTrack} aria-hidden="true">
+        <div ref={progressRef} className={styles.progressBar} />
       </div>
 
       {/* Mobile nav panel */}
@@ -202,7 +201,7 @@ function Navbar() {
             onClick={(e) => handleLinkClick(e, '#contact')}
             className={styles.mobileCtaBtn}
           >
-            Get in touch
+            Talk to us
           </a>
         </nav>
       )}

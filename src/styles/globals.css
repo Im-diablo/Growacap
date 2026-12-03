@@ -13,6 +13,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 var(--color-surface-low);
 }
 
 body {
@@ -34,11 +36,6 @@ body {
 }
 
 /* ── Custom Scrollbar ── */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #94a3b8 var(--color-surface-low);
-}
-
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -129,28 +126,6 @@ summary {
   display: inline-block;
   user-select: none;
   flex-shrink: 0;
-}
-
-/* ── Global keyframes used by multiple components ── */
-
-/* Badge dot pulse — indicates active/live status (R-19 purpose: liveness signal) */
-@keyframes gcPulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-/* Benchmark delta ping — real-time delta indicator (R-19 purpose: live data signal) */
-@keyframes gcPing {
-  75%,
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
 }
 
 /* Mobile nav slide-down */

@@ -1,6 +1,12 @@
 import useScrollReveal from '../hooks/useScrollReveal'
 import styles from './AboutUs.module.css'
 
+const WHY_POINTS = [
+  'Human expert judgment, not just automated scores',
+  'Starting with medicine, built to grow into new fields',
+  'Leadership experienced in healthcare, AI workflows and international business',
+]
+
 interface Leader {
   initials: string
   name: string
@@ -30,36 +36,32 @@ const LEADERSHIP: Leader[] = [
 ]
 
 function AboutUs() {
-  const whoRef = useScrollReveal<HTMLDivElement>(0.08)
+  const whyRef = useScrollReveal<HTMLDivElement>(0.08)
   const leadershipRef = useScrollReveal<HTMLDivElement>(0.08, 80)
 
   return (
     <div id="about" className={styles.wrapper}>
-      {/* ── Who we are & Mission / Vision ── */}
-      <section className={styles.whoSection} aria-labelledby="about-heading">
+      {/* ── Why GrowaCapacity.ai + Mission & Vision (PDF split layout) ── */}
+      <section className={styles.whySection} aria-labelledby="why-heading">
         <div className="container">
-          <div ref={whoRef} className={styles.whoContainer}>
-            <div className={styles.narrativeHeader}>
-              <span className={styles.sectionLabel}>Who we are</span>
-              <h2 id="about-heading" className={styles.sectionHeading}>
-                An AI evaluation company based in India, working with AI teams worldwide.
+          <div ref={whyRef} className={styles.whyGrid}>
+            <div className={styles.whyLeft}>
+              <h2 id="why-heading" className={styles.whyHeading}>
+                Why GrowaCapacity.ai
               </h2>
-              <p className={styles.lead}>
-                We supply expert data and human-in-the-loop evaluation from practicing
-                professionals. We are starting with medical AI and will expand into more fields.
-              </p>
+              <ul className={styles.whyList}>
+                {WHY_POINTS.map((point) => (
+                  <li key={point} className={styles.whyItem}>
+                    <span className={styles.whyBullet} aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className={styles.mvGrid} aria-label="Mission and Vision">
+            <div className={styles.mvStack} aria-label="Mission and Vision">
               <article className={styles.mvCard}>
-                <div className={styles.mvTop}>
-                  <div className={styles.mvIcon} aria-hidden="true">
-                    <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>
-                      flag
-                    </span>
-                  </div>
-                  <span className={styles.mvLabel}>Mission</span>
-                </div>
+                <span className={styles.mvLabel}>MISSION</span>
                 <p className={styles.mvText}>
                   To make sure AI is evaluated on expert reasoning, contextual accuracy and
                   real-world performance.
@@ -67,14 +69,7 @@ function AboutUs() {
               </article>
 
               <article className={styles.mvCard}>
-                <div className={styles.mvTop}>
-                  <div className={styles.mvIcon} aria-hidden="true">
-                    <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>
-                      visibility
-                    </span>
-                  </div>
-                  <span className={styles.mvLabel}>Vision</span>
-                </div>
+                <span className={styles.mvLabel}>VISION</span>
                 <p className={styles.mvText}>
                   To build a globally recognized Indian enterprise in AI evaluation.
                 </p>
@@ -85,15 +80,14 @@ function AboutUs() {
       </section>
 
       {/* ── Leadership ── */}
-      <section className={styles.leadershipSection} aria-labelledby="leadership-heading">
+      <section className={styles.leadershipSection} id="leadership" aria-labelledby="leadership-heading">
         <div className="container">
           <div ref={leadershipRef} className={styles.leadershipBox}>
-            <div className={styles.domainsHeader}>
-              <span className={styles.sectionLabel}>Leadership</span>
-              <h2 id="leadership-heading" className={styles.domainsHeading}>
-                Experienced across healthcare, finance, AI workflows and international business.
+            <div className={styles.leadershipHeader}>
+              <h2 id="leadership-heading" className={styles.leadershipHeading}>
+                Leadership
               </h2>
-              <p className={styles.domainsSub}>
+              <p className={styles.leadershipSub}>
                 Our leadership brings together experience in healthcare, finance, AI workflows and
                 international business.
               </p>
@@ -102,14 +96,12 @@ function AboutUs() {
             <div className={styles.leadershipGrid}>
               {LEADERSHIP.map((leader) => (
                 <article key={leader.name} className={styles.leaderCard}>
-                  <div className={styles.leaderHeader}>
-                    <div className={styles.leaderAvatar} aria-hidden="true">
-                      {leader.initials}
-                    </div>
-                    <div>
-                      <h3 className={styles.leaderName}>{leader.name}</h3>
-                      <p className={styles.leaderRole}>{leader.role}</p>
-                    </div>
+                  <div className={styles.leaderAvatar} aria-hidden="true">
+                    {leader.initials}
+                  </div>
+                  <div className={styles.leaderMeta}>
+                    <h3 className={styles.leaderName}>{leader.name}</h3>
+                    <p className={styles.leaderRole}>{leader.role}</p>
                   </div>
                   <p className={styles.leaderBio}>{leader.bio}</p>
                 </article>

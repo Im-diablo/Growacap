@@ -1,59 +1,36 @@
-/* ── Floating Translucent Liquid Glass Pill Header ── */
-/* Reason (R-10, R-31): single glassmorphic element — floating pill preserves orientation over any section */
+/* ── Sticky Plain White & Blue Header ── */
 
 .header {
-  position: fixed;
-  top: 0.75rem;
-  left: 0;
-  right: 0;
+  position: sticky;
+  top: 0;
   z-index: 50;
   width: 100%;
-  padding-inline: var(--margin-mobile);
-  pointer-events: none;
-}
-
-@media (min-width: 768px) {
-  .header {
-    padding-inline: var(--gutter);
-  }
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .inner {
   position: relative;
-  overflow: hidden;
-  pointer-events: auto;
-  max-width: 1240px;
+  max-width: 1440px;
   width: 100%;
-  height: 4.5rem;
+  height: 4.75rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
-  border-radius: 9999px;
+  padding-inline: var(--margin-mobile);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gutter);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(239, 246, 255, 0.22) 55%,
-    rgba(255, 255, 255, 0.32) 100%
-  );
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -1px 0 rgba(37, 99, 235, 0.08),
-    0 12px 32px -6px rgba(16, 42, 69, 0.10),
-    0 2px 8px -2px rgba(37, 99, 235, 0.06);
-  transition:
-    box-shadow var(--transition-base),
-    background var(--transition-base);
 }
 
 @media (min-width: 768px) {
   .inner {
-    padding-inline: 1.75rem;
+    padding-inline: var(--gutter);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding-inline: var(--margin-desktop);
   }
 }
 
@@ -94,26 +71,6 @@
   flex-shrink: 0;
 }
 
-.logoText {
-  font-family: var(--font-display);
-  font-size: var(--text-headline-sm);
-  font-weight: 700;
-  color: var(--color-on-surface);
-  letter-spacing: -0.015em;
-  line-height: var(--lh-headline-sm);
-  display: none;
-}
-
-@media (min-width: 480px) {
-  .logoText {
-    display: inline;
-  }
-}
-
-.logoDot {
-  color: var(--color-primary-container);
-}
-
 /* ── Desktop nav ── */
 .desktopNav {
   display: none;
@@ -136,6 +93,7 @@
   letter-spacing: -0.005em;
   color: var(--color-on-surface-variant);
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--transition-fast);
   padding: 0.25rem 0;
   border-radius: var(--radius-xs);
@@ -184,8 +142,8 @@
   gap: 0.375rem;
   height: 2.5rem;
   padding-inline: 1.125rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary-container);
+  border-radius: var(--radius-sm);
+  background-color: #2563eb;
   color: var(--color-on-primary);
   font-family: var(--font-body);
   font-size: var(--text-title-sm);
@@ -264,20 +222,6 @@
   }
 }
 
-/* Brand mark — decorative circle from Stitch design, non-interactive */
-.brandMark {
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--radius-full);
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  pointer-events: none;
-}
-
 /* ── Hamburger ── */
 .hamburger {
   display: flex;
@@ -304,26 +248,12 @@
 
 /* ── Mobile menu ── */
 .mobileMenu {
-  pointer-events: auto;
-  max-width: 1240px;
-  margin-inline: auto;
-  margin-top: 0.5rem;
   display: flex;
   flex-direction: column;
-  padding: var(--space-md);
+  padding: var(--space-md) var(--margin-mobile) var(--space-lg);
   gap: 0.25rem;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(239, 246, 255, 0.52) 100%
-  );
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 12px 32px -6px rgba(16, 42, 69, 0.14);
+  border-top: 1px solid var(--color-border);
+  background-color: #ffffff;
   animation: gcSlideDown 0.15s ease;
 }
 

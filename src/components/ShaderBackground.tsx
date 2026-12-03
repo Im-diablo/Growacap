@@ -124,27 +124,70 @@ function ShaderBackground({ intensity = 0.95 }: ShaderBackgroundProps) {
     window.addEventListener('resize', resize, { passive: true })
 
     let rafId = 0
+    let isVisible = true
+    let isTabActive = !document.hidden
     const start = performance.now()
 
     const render = (now: number) => {
+      rafId = 0
       resize()
       gl.uniform2f(resLoc, canvas.width, canvas.height)
       gl.uniform1f(timeLoc, reducedMotion ? 0 : (now - start) / 1000)
       gl.uniform1f(intensityLoc, intensity)
       gl.drawArrays(gl.TRIANGLES, 0, 6)
 
-      if (!reducedMotion) {
+      if (!reducedMotion && isVisible && isTabActive) {
         rafId = window.requestAnimationFrame(render)
       }
     }
 
-    rafId = window.requestAnimationFrame(render)
+    const startLoop = () => {
+      if (rafId === 0 && isVisible && isTabActive) {
+        rafId = window.requestAnimationFrame(render)
+      }
+    }
 
-    return () => {
-      window.removeEventListener('resize', resize)
+    const stopLoop = () => {
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId)
+        rafId = 0
       }
+    }
+
+    // Pause GPU rendering when canvas is scrolled offscreen
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry === undefined) return
+        isVisible = entry.isIntersecting
+        if (isVisible) {
+          startLoop()
+        } else {
+          stopLoop()
+        }
+      },
+      { threshold: 0 },
+    )
+    observer.observe(canvas)
+
+    // Pause GPU rendering when browser tab is hidden
+    const onVisibilityChange = () => {
+      isTabActive = !document.hidden
+      if (isTabActive) {
+        startLoop()
+      } else {
+        stopLoop()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
+    startLoop()
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('resize', resize)
+      stopLoop()
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
       gl.deleteShader(vs)

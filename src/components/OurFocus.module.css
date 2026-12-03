@@ -1,61 +1,89 @@
-/* OurFocus section — alternate surface tint for section break (R-21 light-mode brand)
-   Reason (R-31): #eff4ff sub-tier creates visual separation without color disruption */
-
-.section {
+/* ── Who we are band (white #FFFFFF) ── */
+.whoSection {
   width: 100%;
-  background-color: var(--color-surface-low);
+  background-color: #ffffff;
+  border-top: 1px solid var(--color-border);
   padding-block: var(--space-2xl);
 }
 
 @media (min-width: 768px) {
-  .section {
+  .whoSection {
     padding-block: var(--space-3xl);
   }
 }
 
-/* ── Section header ── */
-.header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 48rem;
-  margin-bottom: var(--space-xl);
+.whoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
 }
 
-.sectionLabel {
-  font-family: var(--font-mono);
-  font-size: var(--text-label-sm);
+@media (min-width: 768px) {
+  .whoGrid {
+    grid-template-columns: 4fr 8fr;
+    gap: var(--gutter-desktop);
+  }
+}
+
+.whoHeading {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-lg-mobile);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary-container);
-  margin-bottom: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #102a43;
 }
 
-.heading {
+@media (min-width: 1024px) {
+  .whoHeading {
+    font-size: var(--text-headline-lg);
+    line-height: var(--lh-headline-lg);
+  }
+}
+
+.whoCopy {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 31px;
+  color: #64748b;
+  max-width: 44rem;
+}
+
+/* ── What we do band (alternate icy blue #EFF6FF) ── */
+.whatSection {
+  width: 100%;
+  background-color: #eff6ff;
+  padding-block: var(--space-2xl);
+}
+
+@media (min-width: 768px) {
+  .whatSection {
+    padding-block: var(--space-3xl);
+  }
+}
+
+.whatHeading {
   font-family: var(--font-display);
   font-size: var(--text-headline-lg-mobile);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--color-on-surface);
+  color: #102a43;
+  margin-bottom: var(--space-xl);
 }
 
 @media (min-width: 1024px) {
-  .heading {
+  .whatHeading {
     font-size: var(--text-headline-lg);
     line-height: var(--lh-headline-lg);
-    letter-spacing: -0.025em;
   }
 }
 
-/* ── Pillar cards grid ── */
-/* Reason (R-14, R-31): 3 columns for 3 parallel pillars — hierarchy expressed via footer row */
 .pillarsGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--gutter-desktop);
-  margin-bottom: var(--space-2xl);
 }
 
 @media (min-width: 768px) {
@@ -66,11 +94,8 @@
 
 .pillarCard {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: var(--color-surface-lowest);
-  border: 1px solid var(--color-border);
+  background-color: #ffffff;
+  border: 1px solid #dbeafe;
   border-radius: var(--radius-md);
   padding: var(--space-xl);
   box-shadow: var(--shadow-sm);
@@ -87,8 +112,8 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-primary-container), var(--color-primary));
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -97,64 +122,20 @@
 .pillarCard:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--color-border-blue);
+  border-color: #93c5fd;
 }
 
 .pillarCard:hover::before {
   transform: scaleX(1);
 }
 
-/* Icon — relevant to pillar content (R-04: verified_user=trust/grounding, hub=connection/context, analytics=measurement/rigor) */
-.iconWrapper {
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary-container);
-  margin-bottom: var(--space-lg);
-  flex-shrink: 0;
-  transition:
-    background-color var(--transition-base),
-    color var(--transition-base),
-    transform var(--transition-base);
-}
-
-.pillarCard:hover .iconWrapper {
-  background-color: var(--color-primary-container);
-  color: var(--color-on-primary);
-  transform: scale(1.06);
-}
-
-.pillarMeta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: var(--space-xs);
-}
-
 .pillarIndex {
+  display: block;
   font-family: var(--font-mono);
-  font-size: var(--text-label-sm);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--color-secondary-text);
-}
-
-.pillarSep {
-  color: var(--color-outline-variant);
-  font-family: var(--font-mono);
-  font-size: var(--text-label-sm);
-}
-
-.pillarTag {
-  font-family: var(--font-mono);
-  font-size: var(--text-label-sm);
+  font-size: var(--text-label-md);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-primary);
+  color: #2563eb;
+  margin-bottom: var(--space-md);
 }
 
 .pillarTitle {
@@ -163,140 +144,13 @@
   font-weight: 600;
   line-height: var(--lh-headline-sm);
   letter-spacing: -0.015em;
-  color: var(--color-on-surface);
+  color: #102a43;
   margin-bottom: var(--space-sm);
 }
 
 .pillarDescription {
   font-family: var(--font-body);
   font-size: var(--text-body-md);
-  font-weight: 400;
   line-height: var(--lh-body-md);
-  color: var(--color-secondary-text);
+  color: #64748b;
 }
-
-.pillarFooter {
-  margin-top: var(--space-lg);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--color-surface);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.footerLeft {
-  font-family: var(--font-mono);
-  font-size: var(--text-label-sm);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-secondary-text);
-}
-
-.footerRight {
-  font-family: var(--font-mono);
-  font-size: var(--text-code-metric);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--color-primary-container);
-}
-
-/* ── Convergence methodology box ── */
-.convergence {
-  background-color: var(--color-surface-lowest);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-lg);
-}
-
-@media (min-width: 1024px) {
-  .convergence {
-    flex-direction: row;
-    padding: var(--space-xl);
-  }
-}
-
-.convergenceText {
-  max-width: 28rem;
-}
-
-.convergenceLabel {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-code-metric);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-primary-container);
-  margin-bottom: 0.25rem;
-}
-
-.convergenceTitle {
-  font-family: var(--font-body);
-  font-size: var(--text-title-lg);
-  font-weight: 600;
-  line-height: 26px;
-  letter-spacing: -0.01em;
-  color: var(--color-on-surface);
-  margin-bottom: 0.5rem;
-}
-
-.convergenceDesc {
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
-  font-weight: 400;
-  line-height: var(--lh-body-sm);
-  letter-spacing: 0.005em;
-  color: var(--color-secondary-text);
-}
-
-.convergenceDiagram {
-  width: 100%;
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.convergenceSvg {
-  width: 100%;
-  max-width: 560px;
-  height: 100px;
-  color: var(--color-primary-container);
-  overflow: visible;
-}
-
-@keyframes gcConvergenceFlow {
-  to {
-    stroke-dashoffset: -32;
-  }
-}
-
-@keyframes gcNodeBreathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-.flowLine {
-  animation: gcConvergenceFlow 1.8s linear infinite;
-}
-
-.flowLineSlow {
-  animation: gcConvergenceFlow 2.6s linear infinite;
-}
-
-.outputRing {
-  transform-origin: 470px 50px;
-  animation: gcNodeBreathe 2.8s ease-in-out infinite;
-}
-
