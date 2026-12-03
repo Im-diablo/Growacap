@@ -19,7 +19,7 @@ const LEADERSHIP: Leader[] = [
     initials: 'PG',
     name: 'Mr. Piyush Goel',
     role: 'Founder & Chairman',
-    bio: 'A Chartered Accountant with a career spanning finance, healthcare and international markets since 1996. He founded a healthcare skill-development company, acquired in 2020, and is associated with a healthcare equipment export business that supplies 16 countries. He is also a trustee of a medical college and hospital.',
+    bio: 'A Chartered Accountant with a career spanning finance, healthcare and international markets since 1996. He founded a healthcare skill-development company in 2011; it got acquired in 2020. Now he is associated with a healthcare equipment export business that supplies 16 countries. He is also a trustee of a medical college and hospital.',
   },
   {
     initials: 'AG',
