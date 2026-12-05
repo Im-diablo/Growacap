@@ -47,7 +47,7 @@ function Hero() {
             </h1>
 
             <p className={`${styles.description} ${styles.stagger3}`}>
-              GrowaCapacity.ai provides human expert evaluation for AI models and LLMs. Practicing
+              growacap.ai provides human expert evaluation for AI models and LLMs. Practicing
               professionals review your model&apos;s outputs, build evaluation datasets and
               benchmark its performance, so you know how it holds up in the real world.
             </p>

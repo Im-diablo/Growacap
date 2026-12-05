@@ -40,7 +40,7 @@ function OurFocus() {
               Who we are
             </h2>
             <p className={styles.whoCopy}>
-              GrowaCapacity.ai is an AI evaluation company based in India, working with AI teams
+              growacap.ai is an AI evaluation company based in India, working with AI teams
               worldwide. We supply expert data and human-in-the-loop evaluation from practicing
               professionals. We are starting with medical AI and will expand into more fields.
             </p>

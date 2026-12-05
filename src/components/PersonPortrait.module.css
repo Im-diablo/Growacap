@@ -1,0 +1,118 @@
+.frame {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  padding: 5px;
+  background-color: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.sizeMd {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.sizeLg {
+  width: 6rem;
+  height: 6rem;
+}
+
+@media (min-width: 768px) {
+  .sizeLg {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+}
+
+.monogramPlate {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius-md) - 3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.toneNavy .monogramPlate {
+  background-color: #102a43;
+  border-color: #1e3a5f;
+  color: #ffffff;
+}
+
+.toneCobalt .monogramPlate {
+  background-color: #1d4ed8;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.monogram {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sizeMd .monogram {
+  font-size: 1.375rem;
+}
+
+.sizeLg .monogram {
+  font-size: 1.75rem;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: calc(var(--radius-md) - 3px);
+}
+
+/* Precision registration ticks */
+.cornerTopLeft,
+.cornerBottomRight {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  transition: border-color var(--transition-base);
+}
+
+.cornerTopLeft {
+  top: -1.5px;
+  left: -1.5px;
+  border-top: 2.5px solid #2563eb;
+  border-left: 2.5px solid #2563eb;
+  border-top-left-radius: var(--radius-md);
+}
+
+.cornerBottomRight {
+  right: -1.5px;
+  bottom: -1.5px;
+  border-right: 2.5px solid #2563eb;
+  border-bottom: 2.5px solid #2563eb;
+  border-bottom-right-radius: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .monogramPlate,
+  .monogram,
+  .cornerTopLeft,
+  .cornerBottomRight {
+    transition: none;
+  }
+}

@@ -209,7 +209,7 @@ function Contact() {
                 </div>
                 <h3 className={styles.confirmTitle}>Message received</h3>
                 <p className={styles.confirmDesc}>
-                  Thank you for reaching out to GrowaCapacity.ai. Our team will review your note and
+                  Thank you for reaching out to growacap.ai. Our team will review your note and
                   follow up directly.
                 </p>
                 <button className={styles.resetBtn} onClick={handleReset} type="button">

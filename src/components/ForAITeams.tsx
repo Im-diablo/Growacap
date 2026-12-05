@@ -16,7 +16,7 @@ const HOW_STEPS: HowStep[] = [
     description: 'Bring their professional judgment.',
   },
   {
-    title: 'GrowaCapacity.ai',
+    title: 'growacap.ai',
     description: 'Delivers expert-reviewed results.',
   },
 ]

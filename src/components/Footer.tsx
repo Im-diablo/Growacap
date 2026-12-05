@@ -19,7 +19,7 @@ function Footer() {
           href="#hero"
           onClick={handleBackToTop}
           className={styles.brand}
-          aria-label="GrowaCapacity.ai — back to top"
+          aria-label="growacap.ai — back to top"
         >
           {logoFailed ? (
             <span className={styles.logoFallback} aria-hidden="true">
@@ -28,7 +28,7 @@ function Footer() {
           ) : (
             <img
               src={LOGO_SRC}
-              alt="GrowaCapacity.ai"
+              alt="growacap.ai"
               className={styles.logoImg}
               onError={() => setLogoFailed(true)}
               width="68"
@@ -41,7 +41,7 @@ function Footer() {
         <p className={styles.copyright}>
           <span>Based in India</span>
           <span className={styles.divider} aria-hidden="true">|</span>
-          <span>© 2026 GrowaCapacity.ai. All rights reserved.</span>
+          <span>© 2026 growacap.ai. All rights reserved.</span>
         </p>
       </div>
     </footer>

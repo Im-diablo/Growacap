@@ -14,6 +14,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'What we do', href: '#our-focus', sectionId: 'our-focus' },
   { label: 'How it works', href: '#how-it-works', sectionId: 'how-it-works' },
   { label: 'Leadership', href: '#leadership', sectionId: 'leadership' },
+  { label: 'Expert panel', href: '#expert-panel', sectionId: 'expert-panel' },
 ]
 
 function Navbar() {
@@ -107,7 +108,7 @@ function Navbar() {
           href="#hero"
           onClick={(e) => handleLinkClick(e, '#hero')}
           className={styles.logo}
-          aria-label="GrowaCapacity.ai — go to top"
+          aria-label="growacap.ai — go to top"
         >
           {logoFailed ? (
             <span className={styles.logoFallback} aria-hidden="true">
@@ -116,7 +117,7 @@ function Navbar() {
           ) : (
             <img
               src={LOGO_SRC}
-              alt="GrowaCapacity.ai"
+              alt="growacap.ai"
               className={styles.logoImg}
               onError={() => setLogoFailed(true)}
               width="100"
